@@ -47,7 +47,7 @@
   #s1 .title i{color:#f6c9d3}
   .stage{position:relative;width:min(78vw,320px);aspect-ratio:1/1.35;margin-top:1rem;cursor:pointer}
   .stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-  .halo{position:absolute;left:50%;top:36%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  .halo{position:absolute;left:50%;top:36%;width:70%;transition:all 2s ease;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
     background:radial-gradient(circle,rgba(255,226,236,.55),rgba(255,226,236,0) 65%);filter:blur(6px);animation:breathe 4s ease-in-out infinite}
   @keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.12);opacity:.7}}
   .bud{transform-origin:0 0;transition:transform 1.4s cubic-bezier(.6,0,.3,1),opacity 1s ease .3s;animation:sway 5s ease-in-out infinite}
@@ -56,12 +56,21 @@
   #s1 .whisper{animation:pulse 2.6s ease-in-out infinite}
   @keyframes pulse{50%{opacity:.35}}
 
-  /* lily petals (shared) */
-  .lily .p{transform-origin:0 0;transform:rotate(-30deg) scale(.18,.08);opacity:0;
-    transition:transform 2s cubic-bezier(.2,.8,.2,1),opacity .8s ease}
-  .lily .p.in{transition-delay:.35s}
-  .lily .st{transform-origin:0 0;transform:scale(.1);opacity:0;transition:transform 1.6s cubic-bezier(.2,.8,.2,1) .9s,opacity .8s ease .9s}
-  .lily.open .p,.lily.open .st{transform:none;opacity:1}
+  /* lily (shared): staged unfurl, then it keeps breathing */
+  .lily .p{transform-origin:0 0;transform:rotate(-38deg) scale(.1,.04);opacity:0}
+  .lily .st,.lily .th{transform-origin:0 0;transform:scale(.05);opacity:0}
+  .lily.open .p{animation:unfurl 2.6s cubic-bezier(.22,1,.36,1) var(--d) forwards,pbreathe 6s ease-in-out calc(var(--d) + 2.6s) infinite}
+  .lily.open .th{animation:spring 1.8s cubic-bezier(.34,1.4,.64,1) .9s forwards}
+  .lily.open .st{animation:spring 1.7s cubic-bezier(.34,1.56,.64,1) var(--d) forwards,sway 4.5s ease-in-out calc(var(--d) + 1.7s) infinite}
+  @keyframes unfurl{0%{opacity:0;transform:rotate(-38deg) scale(.1,.04)}20%{opacity:1}68%{opacity:1;transform:rotate(5deg) scale(1.06,1.05)}100%{opacity:1;transform:rotate(0) scale(1)}}
+  @keyframes pbreathe{0%,100%{opacity:1;transform:rotate(0) scale(1)}50%{opacity:1;transform:rotate(var(--sw)) scale(1.025,1.04)}}
+  @keyframes spring{0%{opacity:0;transform:scale(.05)}40%{opacity:1}100%{opacity:1;transform:scale(1)}}
+  @keyframes sway{0%,100%{opacity:1;transform:rotate(0) scale(1)}50%{opacity:1;transform:rotate(var(--sw)) scale(1)}}
+  .bloomwrap{transform-origin:0 0;animation:bob 7s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-3px) rotate(1.2deg)}}
+  .stage.wiggle .bud{animation:wiggle .7s ease-in-out}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg) scale(1.04)}40%{transform:rotate(5deg) scale(1.07)}60%{transform:rotate(-4deg) scale(1.1)}80%{transform:rotate(2deg) scale(1.12)}}
+  .stage.open .halo{background:radial-gradient(circle,rgba(255,214,228,.85),rgba(255,214,228,0) 65%);width:95%}
 
   /* --- letter --- */
   .paper{position:relative;width:100%;background:linear-gradient(180deg,rgba(255,252,248,.96),rgba(255,248,244,.96));
@@ -96,7 +105,7 @@
   .divider{display:flex;align-items:center;gap:.8rem;justify-content:center;margin:1rem 0;color:var(--rose)}
   .divider::before,.divider::after{content:"";width:48px;height:1px;background:currentColor;opacity:.5}
   .bigq{font-weight:300;font-size:2.6rem;line-height:1.1}
-  .bigq i{display:block;font-family:'Parisienne',cursive;font-style:normal;font-size:1.35em;color:var(--rose);margin-top:.35rem}
+  .bigq i{display:block;font-family:'Parisienne',cursive;font-style:normal;font-size:1.3em;color:var(--rose);margin-bottom:.2rem}
   #finalLily{width:190px;height:190px;margin:-.4rem auto .4rem}
   .sig{font-family:'Parisienne',cursive;font-size:2.1rem;margin-top:1rem}
 </style>
@@ -123,11 +132,10 @@
   <div class="inner">
     <div class="paper" id="paper">
       <svg class="corner" viewBox="-130 -130 260 260" id="cornerLily"></svg>
-      <div class="hi">Hi,</div>
-      <p>I've been thinking about how to say this for a while, and I wanted it to be as lovely as you are. So I said it with lilies.</p>
-      <p>Honestly, the thing I like most about you is <em>you</em>: the way you are with people, how easy you are to talk to, how you make ordinary moments better without even trying.</p>
-      <p>Your personality is genuinely one of the best I've ever known.</p>
-      <p>I made you a small garden. Plant it, and every lily will tell you one thing I mean.</p>
+      <div class="hi">Hey,</div>
+      <p>I wanted to ask you something, and a normal text felt a bit boring, so I made this instead.</p>
+      <p>Honestly, you're one of the nicest people I know: easy to talk to, genuinely fun to be around, and always yourself.</p>
+      <p>Before the question, I made you a small garden. Plant it, and every lily says one thing about you.</p>
       <div class="sign">Elio</div>
     </div>
     <button class="btn" id="toGarden">Plant the garden</button>
@@ -151,9 +159,9 @@
     <div class="card">
       <span class="kicker">Before I ask</span>
       <div class="divider">❀</div>
-      <p>I know you might already have someone in mind, or that you might not see me that way. That's completely okay. Honestly, I'm expecting a no.</p>
-      <p>But I'd regret it far more if I never asked, and you deserve to be asked properly, by someone who means it.</p>
-      <button class="btn show" id="toAsk">I'm listening</button>
+      <p>No pressure at all. If you already have plans or someone in mind, that's completely fine, and nothing changes.</p>
+      <p>I just thought it would be nice to ask.</p>
+      <button class="btn show" id="toAsk">Okay, ask</button>
     </div>
   </div>
 </section>
@@ -163,10 +171,9 @@
   <div class="inner">
     <div class="card">
       <svg viewBox="-130 -130 260 260" id="finalLily"></svg>
-      <div class="bigq">Will you go to prom <i>with me?</i></div>
+      <div class="bigq"><i>Demoiselle,</i>b true al prom ma3e?</div>
       <div class="divider">❀</div>
-      <p>No buttons here. Take all the time you need, and just text me your answer.</p>
-      <p>Whatever it is, I'm grateful you read this far.</p>
+      <p>Text me your answer whenever you want. No pressure either way 🙂</p>
       <div class="sig">Elio Thio</div>
     </div>
   </div>
@@ -177,43 +184,59 @@ const $=id=>document.getElementById(id);
 
 /* ================= lily drawing ================= */
 let gid=0;
-function petal(L,w,spots){
-  // a lily tepal pointing up from the centre, with a slight recurve at the tip
-  const d=`M0,0 C${w},${-L*.22} ${w*1.05},${-L*.7} ${w*.15},${-L*.98} Q0,${-L*1.04} ${-w*.15},${-L*.98} C${-w*1.05},${-L*.7} ${-w},${-L*.22} 0,0Z`;
-  let dots='';for(let i=0;i<spots;i++){const t=.18+Math.random()*.32,x=(Math.random()-.5)*w*.7;dots+=`<circle cx="${x.toFixed(1)}" cy="${(-L*t).toFixed(1)}" r="${(Math.random()*1.3+.6).toFixed(1)}" fill="var(--spot)" opacity=".7"/>`}
-  return {d,dots};
-}
-function lily({size=1,core='#f2a0b6',edge='#fffaf6',spot='#c4587a',spots=6}={}){
+const R=(a,b)=>a+Math.random()*(b-a);
+function smooth(pts){let d=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for(let i=1;i<pts.length-1;i++){const mx=(pts[i][0]+pts[i+1][0])/2,my=(pts[i][1]+pts[i+1][1])/2;d+=` Q${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`}
+  const l=pts[pts.length-1];return d+` L${l[0].toFixed(1)},${l[1].toFixed(1)}`}
+function petalPath(L,w,seed){ // lance-shaped tepal with softly ruffled edges
+  const N=34,right=[],left=[];
+  for(let i=0;i<=N;i++){const t=i/N,y=-L*t,
+    hw=w*Math.pow(Math.sin(Math.PI*Math.pow(t,.78)),.85)*(1-.28*t),
+    ruf=t>.3?Math.sin(t*24+seed)*w*.05*(t-.3)*1.6:0,ruf2=t>.3?Math.sin(t*21+seed*1.7)*w*.05*(t-.3)*1.6:0;
+    right.push([hw+ruf,y]);left.unshift([-(hw+ruf2),y])}
+  return smooth([...right,...left])+'Z'}
+function lily({size=1,core='#e8789c',mid='#f6b8c9',edge='#fffaf6',spot='#b2406a',spots=10,shadow=true}={}){
   const id='g'+(gid++),L=100*size,w=31*size;
-  let out=`<defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${L}">
-    <stop offset="0" stop-color="${core}"/><stop offset=".45" stop-color="${core}" stop-opacity=".55"/><stop offset="1" stop-color="${edge}"/></radialGradient>
-    <radialGradient id="${id}c" cx="0" cy="0" r="1"><stop offset="0" stop-color="#e9f2c8"/><stop offset="1" stop-color="#b9cf8f"/></radialGradient></defs>
-    <g class="lily" style="--spot:${spot}">`;
-  // outer three, then inner three (offset by 60°)
-  [0,120,240,60,180,300].forEach((a,i)=>{const inner=i>2,p=petal(inner?L*.92:L,inner?w*.84:w,spots);
-    out+=`<g transform="rotate(${a})"><g class="p${inner?' in':''}">
-      <path d="${p.d}" fill="url(#${id})" stroke="rgba(196,88,122,.18)" stroke-width="${.8*size}"/>
-      <path d="M0,0 Q${2*size},${-L*.45} 0,${-L*.85}" fill="none" stroke="rgba(196,88,122,.28)" stroke-width="${1.1*size}"/>${p.dots}</g></g>`});
-  out+=`<g class="st"><circle r="${10*size}" fill="url(#${id}c)" opacity=".9"/></g>`;
-  // stamens
-  for(let i=0;i<6;i++){const a=i*60+30+(Math.random()*10-5),r=(52+Math.random()*8)*size,rad=a*Math.PI/180,x=Math.sin(rad)*r,y=-Math.cos(rad)*r;
-    out+=`<g class="st"><path d="M0,0 Q${x*.4+3*size},${y*.55} ${x},${y}" stroke="#d9e3b4" stroke-width="${1.6*size}" fill="none"/>
-      <ellipse cx="${x}" cy="${y}" rx="${2.6*size}" ry="${6.5*size}" transform="rotate(${a} ${x} ${y})" fill="#b8612e"/></g>`}
-  out+=`<g class="st"><path d="M0,0 L${3*size},${-40*size}" stroke="#cfe0a6" stroke-width="${2.2*size}"/><circle cx="${3*size}" cy="${-41*size}" r="${4*size}" fill="#9dbb6e"/></g>`;
+  let defs=`<defs>
+    <linearGradient id="${id}p" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${-L}">
+      <stop offset="0" stop-color="${core}"/><stop offset=".38" stop-color="${mid}"/><stop offset=".8" stop-color="${edge}"/><stop offset="1" stop-color="${mid}" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="${id}h" gradientUnits="userSpaceOnUse" x1="0" y1="${-L*.15}" x2="0" y2="${-L*.85}">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="${id}t" cx="0" cy="0" r="1"><stop offset="0" stop-color="#f4f8d8"/><stop offset=".45" stop-color="#d9e8a8" stop-opacity=".55"/><stop offset="1" stop-color="#d9e8a8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d3a17"/><stop offset=".5" stop-color="#c96a2c"/><stop offset="1" stop-color="#8a4219"/></linearGradient>
+    ${shadow?`<filter id="${id}s" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="${1.5*size}" stdDeviation="${2.4*size}" flood-color="#7a3550" flood-opacity=".28"/></filter>`:''}
+  </defs>`;
+  let out=defs+`<g class="lily">`;
+  [0,120,240,60,180,300].forEach((a,i)=>{
+    const inner=i>2,PL=inner?L*.9:L,PW=inner?w*.86:w,seed=R(0,6),d=(inner?.55:0)+(i%3)*.14;
+    let dots='';for(let k=0;k<spots;k++){const t=R(.12,.48),x=R(-.32,.32)*PW*(1-t*.6),r=R(.7,1.7)*size;
+      dots+=`<circle cx="${x.toFixed(1)}" cy="${(-PL*t).toFixed(1)}" r="${r.toFixed(1)}" fill="${spot}" opacity="${R(.55,.9).toFixed(2)}"/><circle cx="${(x-r*.3).toFixed(1)}" cy="${(-PL*t-r*.3).toFixed(1)}" r="${(r*.35).toFixed(1)}" fill="#fff" opacity=".5"/>`}
+    out+=`<g transform="rotate(${a+R(-4,4)})"><g class="p" style="--d:${d.toFixed(2)}s;--sw:${R(-1.8,1.8).toFixed(2)}deg"${shadow&&inner?` filter="url(#${id}s)"`:''}>
+      <path d="${petalPath(PL,PW,seed)}" fill="url(#${id}p)" stroke="${spot}" stroke-opacity=".16" stroke-width="${.7*size}"/>
+      <path d="M${PW*.12},${-PL*.12} Q${PW*.42},${-PL*.5} ${PW*.1},${-PL*.86} Q${PW*.22},${-PL*.5} ${PW*.12},${-PL*.12}Z" fill="url(#${id}h)"/>
+      <path d="M0,${-PL*.04} Q${1.8*size},${-PL*.45} 0,${-PL*.88}" fill="none" stroke="${spot}" stroke-opacity=".3" stroke-width="${1.3*size}"/>
+      <path d="M0,${-PL*.04} L0,${-PL*.4}" stroke="#cfe09a" stroke-opacity=".7" stroke-width="${2.4*size}" stroke-linecap="round"/>
+      ${dots}</g></g>`});
+  out+=`<g class="th"><circle r="${24*size}" fill="url(#${id}t)"/></g>`;
+  for(let i=0;i<6;i++){const a=i*60+30+R(-8,8),r=R(58,70)*size,rad=a*Math.PI/180,x=Math.sin(rad)*r,y=-Math.cos(rad)*r,bend=R(-12,12)*size,dl=(1.3+i*.08).toFixed(2);
+    out+=`<g class="st" style="--d:${dl}s;--sw:${R(-3,3).toFixed(2)}deg"><path d="M0,0 Q${x*.35+bend},${y*.6+bend*.3} ${x},${y}" stroke="#e7efc8" stroke-width="${1.5*size}" fill="none" stroke-linecap="round"/>
+      <g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a+90+R(-25,25)).toFixed(0)})"><ellipse rx="${7.5*size}" ry="${2.6*size}" fill="url(#${id}a)"/><ellipse cx="${-1.5*size}" cy="${-.8*size}" rx="${3*size}" ry="${.8*size}" fill="#f2a865" opacity=".8"/></g></g>`}
+  out+=`<g class="st" style="--d:1.2s;--sw:1.5deg"><path d="M0,0 Q${4*size},${-30*size} ${2*size},${-62*size}" stroke="#d3e4a6" stroke-width="${2.4*size}" fill="none" stroke-linecap="round"/>
+    <g transform="translate(${2*size} ${-63*size})"><circle cx="${-2.6*size}" r="${2.8*size}" fill="#a9c36f"/><circle cx="${2.6*size}" r="${2.8*size}" fill="#a9c36f"/><circle cy="${-2.8*size}" r="${2.8*size}" fill="#b7cf7f"/></g></g>`;
   return out+'</g>';
 }
 const PALETTES=[
-  {core:'#f2a0b6',edge:'#fffaf6',spot:'#c4587a'},   // blush stargazer
-  {core:'#f7c6a6',edge:'#fffbf5',spot:'#c97a4e'},   // peach
-  {core:'#f0e6c8',edge:'#ffffff',spot:'#b9a46a'},   // white & gold
-  {core:'#e08fb0',edge:'#fde9f0',spot:'#a63e69'},   // deep pink
-  {core:'#d9c4ef',edge:'#fdf9ff',spot:'#8d6bb5'}    // lilac
+  {core:'#e06a93',mid:'#f5b3c6',edge:'#fffaf7',spot:'#a83463'},   // stargazer
+  {core:'#f0a27c',mid:'#f9cfb6',edge:'#fffbf6',spot:'#b8603a'},   // peach
+  {core:'#e7d8a6',mid:'#f6efd8',edge:'#ffffff',spot:'#a8914f'},   // white & gold
+  {core:'#cf5786',mid:'#ee9fbe',edge:'#fde9f1',spot:'#8e2a57'},   // deep pink
+  {core:'#b99ae0',mid:'#dcccf2',edge:'#fdf9ff',spot:'#7553a3'}    // lilac
 ];
 
 /* ================= hero: bud -> bloom ================= */
 const hero=$('heroSvg');
 hero.innerHTML=`
-  <path d="M0,40 C6,110 -10,170 2,240" stroke="#7f9a78" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M0,-10 L0,40 C6,110 -10,170 2,240" stroke="#7f9a78" stroke-width="5" fill="none" stroke-linecap="round"/>
   <path d="M2,150 C30,130 62,132 78,108 C50,112 22,118 2,150Z" fill="#94b08c"/>
   <path d="M0,195 C-26,178 -58,180 -74,158 C-46,160 -20,166 0,195Z" fill="#88a481"/>
   <g transform="translate(0,40)">
@@ -222,15 +245,15 @@ hero.innerHTML=`
       <path d="M0,0 C-14,-30 -12,-70 0,-110" stroke="rgba(255,255,255,.4)" stroke-width="1.2" fill="none"/></g>
   </g>
   <defs><linearGradient id="budg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#a8c49a"/><stop offset=".45" stop-color="#f3c3d0"/><stop offset="1" stop-color="#fbe6ec"/></linearGradient></defs>
-  <g transform="translate(0,-10)" id="heroBloom">${lily({size:1.05,...PALETTES[0],spots:7})}</g>`;
-$('cornerLily').innerHTML=lily({size:1,...PALETTES[2],spots:5});
-$('finalLily').innerHTML=lily({size:1.08,...PALETTES[0],spots:7});
+  <g transform="translate(0,-10)" id="heroBloom"><g class="bloomwrap">${lily({size:1.08,...PALETTES[0],spots:12})}</g></g>`;
+$('cornerLily').innerHTML=lily({size:1,...PALETTES[2],spots:6,shadow:false});
+$('finalLily').innerHTML='<g class="bloomwrap">'+lily({size:1.08,...PALETTES[0],spots:12})+'</g>';
 
 /* ================= ambient effects ================= */
 const cv=$('fx'),cx=cv.getContext('2d');let DPR=Math.min(devicePixelRatio||1,2),FW,FH;
 function rs(){FW=cv.width=innerWidth*DPR;FH=cv.height=innerHeight*DPR}addEventListener('resize',rs);rs();
 let flies=Array.from({length:26},()=>({x:Math.random(),y:Math.random(),p:Math.random()*6,s:Math.random()*.0006+.0002}));
-let petals=[],sparks=[],mode='dusk',rain=0;
+let petals=[],sparks=[],mode='dusk',rain=0,motes=null,mo=[];
 const PCOL=['#ffffff','#fde3ea','#f6c9d3','#fbe9d9','#efe3f7'];
 function addPetal(x,y,burst){petals.push({x:x??Math.random()*FW,y:y??-30,vx:burst?(Math.random()-.5)*6:(Math.random()-.5)*.6,vy:burst?-Math.random()*5-1:Math.random()*.8+.5,
   r:Math.random()*6,vr:(Math.random()-.5)*.04,s:(Math.random()*7+6)*DPR,c:PCOL[Math.floor(Math.random()*5)],ph:Math.random()*6})}
@@ -244,6 +267,10 @@ function spark(x,y,n=18){for(let i=0;i<n;i++){const a=Math.random()*6.3,v=Math.r
   for(const p of petals){p.ph+=.02;p.vy=Math.min(p.vy+.04,1.3*DPR);p.vx*=.98;p.x+=p.vx+Math.sin(p.ph)*.5*DPR;p.y+=p.vy;p.r+=p.vr;
     cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=.9;cx.beginPath();
     cx.moveTo(0,-p.s);cx.quadraticCurveTo(p.s*.55,0,0,p.s*.9);cx.quadraticCurveTo(-p.s*.55,0,0,-p.s);cx.fill();cx.restore()}
+  if(motes&&Math.random()<.35){const el=motes==='hero'?$('heroBloom'):$('finalLily');const b=el.getBoundingClientRect();
+    if(b.width)mo.push({x:(b.left+b.width/2+R(-b.width*.3,b.width*.3))*DPR,y:(b.top+b.height/2+R(-b.height*.2,b.height*.2))*DPR,vy:-R(.3,.9)*DPR,ph:R(0,6),l:R(90,160)})}
+  mo=mo.filter(m=>m.l-->0);for(const m of mo){m.ph+=.05;m.y+=m.vy;m.x+=Math.sin(m.ph)*.4*DPR;const a=Math.min(1,m.l/60)*.9,g=cx.createRadialGradient(m.x,m.y,0,m.x,m.y,5*DPR);
+    g.addColorStop(0,`rgba(255,215,140,${a})`);g.addColorStop(1,'rgba(255,215,140,0)');cx.fillStyle=g;cx.beginPath();cx.arc(m.x,m.y,5*DPR,0,7);cx.fill()}
   sparks=sparks.filter(s=>s.l-->0);
   for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vx*=.95;s.vy*=.95;cx.globalAlpha=s.l/60;cx.fillStyle='#ffe3a6';cx.beginPath();cx.arc(s.x,s.y,1.6*DPR,0,7);cx.fill()}
   cx.globalAlpha=1;requestAnimationFrame(loop)})();
@@ -251,11 +278,12 @@ function spark(x,y,n=18){for(let i=0;i<n;i++){const a=Math.random()*6.3,v=Math.r
 /* ================= flow ================= */
 function go(id){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('on'));$(id).classList.add('on')}
 
-$('stage').onclick=function(){if(this.classList.contains('open'))return;this.classList.add('open');
-  $('touch').style.opacity=0;
-  setTimeout(()=>{hero.querySelector('.lily').classList.add('open');const r=this.getBoundingClientRect();spark((r.left+r.width/2)*DPR,(r.top+r.height*.35)*DPR,36)},500);
-  setTimeout(()=>{document.body.classList.add('morning');mode='dawn';for(let i=0;i<14;i++)addPetal()},2600);
-  setTimeout(()=>{go('s2');letter()},4300)};
+let started=false;
+$('stage').onclick=function(){if(started)return;started=true;$('touch').style.animation='none';$('touch').style.opacity=0;this.classList.add('wiggle');
+  setTimeout(()=>{this.classList.add('open');hero.querySelector('.lily').classList.add('open');motes='hero'},700);
+  setTimeout(()=>{const r=this.getBoundingClientRect();spark((r.left+r.width/2)*DPR,(r.top+r.height*.3)*DPR,50)},2500);
+  setTimeout(()=>{document.body.classList.add('morning');mode='dawn';for(let i=0;i<14;i++)addPetal()},4200);
+  setTimeout(()=>{motes=null;go('s2');letter()},6400)};
 
 function letter(){setTimeout(()=>$('cornerLily').querySelector('.lily').classList.add('open'),900);
   const ps=[...$('paper').querySelectorAll('p')];ps.forEach((p,i)=>setTimeout(()=>p.classList.add('in'),1300+i*1700));
@@ -264,12 +292,12 @@ $('toGarden').onclick=()=>go('s3');
 
 /* garden */
 const REASONS=[
-  'One for your kindness, the kind you give without being asked.',
-  'One for your laugh, which makes any room feel lighter.',
-  'One for how easy you are to talk to, about anything.',
-  'One for how real you are. That is rare.',
-  'One for the way you make people feel like they matter.',
-  'And one for simply being you. That is the best part.'
+  'One for your kindness.',
+  'One for your laugh. It is contagious.',
+  'One for being so easy to talk to.',
+  'One for always being yourself.',
+  'One for making everyone around you feel welcome.',
+  'And one because your personality is honestly the best.'
 ];
 let planted=0,busy=false;
 $('garden').addEventListener('click',e=>{
@@ -280,7 +308,7 @@ $('garden').addEventListener('click',e=>{
   const pal=PALETTES[planted%PALETTES.length],lean=(Math.random()*16-8);
   el.innerHTML=`<svg viewBox="-60 -60 120 210"><path class="stem" d="M0,150 C${lean*.4},110 ${lean},60 0,20" stroke="#86a07e" stroke-width="3" fill="none" stroke-linecap="round"/>
     <path d="M1,110 C14,98 30,98 38,86 C24,88 12,92 1,110Z" fill="#94b08c" opacity=".9"/>
-    <g transform="translate(0,14) scale(.5)">${lily({size:1,...pal,spots:5})}</g></svg>`;
+    <g transform="translate(0,14) scale(.5)">${lily({size:1,...pal,spots:7,shadow:false})}</g></svg>`;
   g.appendChild(el);$('ghint').style.opacity=0;
   setTimeout(()=>el.querySelector('.lily').classList.add('open'),550);
   setTimeout(()=>spark((r.left+x)*DPR,(r.top+y-120)*DPR,14),900);
@@ -290,7 +318,7 @@ $('garden').addEventListener('click',e=>{
   if(planted===6)setTimeout(()=>{rain=.08;setTimeout(()=>{rain=.03;go('s4')},2600)},2200);
 });
 
-$('toAsk').onclick=()=>{go('s5');setTimeout(()=>{$('finalLily').querySelector('.lily').classList.add('open');rain=.12;for(let i=0;i<30;i++)addPetal(innerWidth*DPR/2,innerHeight*DPR*.35,true)},900)};
+$('toAsk').onclick=()=>{go('s5');setTimeout(()=>{$('finalLily').querySelector('.lily').classList.add('open');motes='final';rain=.12;for(let i=0;i<30;i++)addPetal(innerWidth*DPR/2,innerHeight*DPR*.35,true)},900)};
 </script>
 </body>
 </html>
