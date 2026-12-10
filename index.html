@@ -3,72 +3,397 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6efe4">
+<meta name="theme-color" content="#14100e">
 <title>Demoiselle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;overscroll-behavior:none}
-  body{overflow:hidden;background:#f6efe4;user-select:none;-webkit-user-select:none}
+  body{overflow:hidden;background:#14100e;user-select:none;-webkit-user-select:none}
 
-  /* cold-press paper */
-  .paper{position:fixed;inset:0;background-color:#f6efe4;
-    background-image:radial-gradient(120% 90% at 50% 40%,rgba(255,252,246,.9),rgba(236,224,206,.55) 100%)}
-  .grain{position:fixed;inset:0;opacity:.55;mix-blend-mode:multiply;pointer-events:none}
-  .art{position:fixed;inset:0;animation:kb 32s ease-in-out infinite alternate;transform-origin:50% 38%}
-  @keyframes kb{to{transform:scale(1.045) translate3d(0,-.6%,0)}}
+  /* ================= ACT I: the town ================= */
+  #town{position:fixed;inset:0;transform-origin:50% 50%;will-change:transform}
+  #town svg{position:absolute;inset:0;width:100%;height:100%}
+  .fog{position:absolute;left:-30%;width:160%;pointer-events:none;will-change:transform}
+  .fog.a{top:44%;height:26%;background:radial-gradient(50% 50% at 50% 50%,rgba(205,180,150,.34),rgba(205,180,150,0) 70%);animation:fogA 26s ease-in-out infinite alternate}
+  .fog.b{top:66%;height:30%;background:radial-gradient(50% 50% at 50% 50%,rgba(170,160,150,.30),rgba(170,160,150,0) 70%);animation:fogB 34s ease-in-out infinite alternate}
+  .fog.c{top:30%;height:24%;background:radial-gradient(50% 50% at 50% 50%,rgba(190,150,110,.22),rgba(190,150,110,0) 70%);animation:fogA 40s ease-in-out infinite alternate-reverse}
+  @keyframes fogA{from{transform:translate3d(-8%,0,0)}to{transform:translate3d(8%,-3%,0)}}
+  @keyframes fogB{from{transform:translate3d(9%,0,0)}to{transform:translate3d(-9%,2%,0)}}
+  #rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .smoke{transform-box:fill-box;transform-origin:50% 100%;animation:smoke 9s linear infinite}
+  @keyframes smoke{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:.55}100%{transform:translate(28px,-120px) scale(2.4);opacity:0}}
+  .flick{animation:flick 3.2s steps(1) infinite}
+  @keyframes flick{0%{opacity:1}7%{opacity:.82}9%{opacity:1}52%{opacity:.9}54%{opacity:1}}
+  .win{animation:win 7s ease-in-out infinite alternate}
+  @keyframes win{50%{opacity:.75}}
+
+  /* cinema finish */
+  .grade{display:none;position:fixed;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(180deg,rgba(40,70,80,.55),rgba(255,170,90,.35) 60%,rgba(20,30,35,.5))}
+  .vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 85% at 50% 55%,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 100%)}
+  .bars{position:fixed;left:0;right:0;height:6svh;background:#000;z-index:20;transition:transform 1.6s ease}
+  .bars.t{top:0}.bars.b{bottom:0}
+  body.act2 .bars.t{transform:translateY(-100%)} body.act2 .bars.b{transform:translateY(100%)}
+  #grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;opacity:.13;mix-blend-mode:overlay;animation:grain .5s steps(4) infinite;z-index:19}
+  @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+  .flash{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fff6e6,#e9c79a);opacity:0;z-index:15;transition:opacity 1.1s ease}
+  .flash.on{opacity:1}
+
+  /* ================= silent film ================= */
+  #film{position:fixed;inset:0;filter:grayscale(1) sepia(.5) contrast(1.28) brightness(1.04);transition:filter 3.2s ease;will-change:transform}
+  body.color #film{filter:grayscale(0) sepia(0) contrast(1) brightness(1)}
+  #scratch{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:18;mix-blend-mode:screen;transition:opacity 3s}
+  .flicker{position:fixed;inset:0;pointer-events:none;z-index:17;background:#fff3d6;mix-blend-mode:overlay;opacity:0;transition:opacity 3s}
+  .oval{position:fixed;inset:0;pointer-events:none;z-index:16;background:radial-gradient(75% 62% at 50% 50%,rgba(0,0,0,0) 55%,rgba(15,8,2,.85) 100%);transition:opacity 3s}
+  body.color #scratch,body.color .flicker{opacity:.0!important} body.color .oval{opacity:.35}
+  body.color #grain{opacity:.05}
+
+  /* ================= ACT II: the letter ================= */
+  #desk{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity 1.4s ease;
+    background:radial-gradient(70% 55% at 50% 45%,#5a3a26 0%,#2c1c14 55%,#120c09 100%)}
+  body.act2 #desk{opacity:1;visibility:visible}
+  #desk::before{content:"";position:absolute;inset:0;opacity:.35;
+    background:repeating-linear-gradient(92deg,rgba(0,0,0,.18) 0 2px,rgba(0,0,0,0) 2px 9px),repeating-linear-gradient(90deg,rgba(255,200,150,.04) 0 40px,rgba(0,0,0,.05) 40px 90px)}
+  .candle{position:absolute;border-radius:50%;filter:blur(18px);background:radial-gradient(circle,rgba(255,190,110,.55),rgba(255,190,110,0) 70%);animation:cand 2.6s ease-in-out infinite alternate}
+  @keyframes cand{to{opacity:.65;transform:scale(1.08)}}
+  .stage{position:absolute;left:50%;top:50%;width:var(--W);height:var(--H);transform:translate(-50%,-50%);perspective:1400px}
+
+  .env{position:absolute;left:50%;top:50%;width:calc(var(--W) * 1.04);height:calc(var(--H) * .37);transform:translate(-50%,-50%) scale(.6) rotate(-4deg);opacity:0;
+    transition:transform 1.4s cubic-bezier(.2,.9,.25,1),opacity 1s ease;transform-style:preserve-3d}
+  body.act2 .env{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-1deg)}
+  .env.gone{transform:translate(-50%,40%) scale(.92) rotate(3deg)!important;opacity:0!important;transition:transform 1.2s ease,opacity .9s ease .2s}
+  .env .back,.env .front,.env .flap{position:absolute;inset:0;background:#efe3c8;
+    background-image:radial-gradient(120% 80% at 30% 20%,rgba(255,255,255,.5),rgba(0,0,0,0)),radial-gradient(60% 50% at 80% 90%,rgba(150,110,60,.18),rgba(0,0,0,0))}
+  .env .back{border-radius:3px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+  .env .front{clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);background-color:#eadcbf;z-index:3}
+  .env .front::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,0,0,0) 40%,rgba(120,80,40,.12))}
+  .env .flap{height:62%;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform 1s cubic-bezier(.5,0,.2,1);z-index:5;background-color:#e6d6b6;backface-visibility:visible}
+  .env.open .flap{transform:rotateX(180deg);z-index:1}
+  .seal{position:absolute;left:50%;top:62%;width:58px;height:58px;margin:-29px 0 0 -29px;z-index:6}
+  .seal span{position:absolute;inset:0;transition:transform 1s cubic-bezier(.4,0,.6,1),opacity .8s ease .3s}
+  .seal span:first-child{clip-path:polygon(0 0,58% 0,44% 40%,60% 62%,46% 100%,0 100%)}
+  .seal span:last-child{clip-path:polygon(58% 0,100% 0,100% 100%,46% 100%,60% 62%,44% 40%)}
+  .env.crack .seal span:first-child{transform:translate(-14px,26px) rotate(-28deg);opacity:0}
+  .env.crack .seal span:last-child{transform:translate(16px,30px) rotate(24deg);opacity:0}
+
+  .letter{position:absolute;left:0;top:0;width:var(--W);height:var(--H);transform-style:preserve-3d;
+    transform:translateY(-3%) scale(.94);transition:transform 1.3s cubic-bezier(.3,.9,.3,1),opacity .6s;opacity:0;z-index:2}
+  .letter.in{opacity:1}
+  .letter.rise{transform:translateY(-30%) scale(.94)}
+  .letter.center{transform:translateY(0) scale(1);z-index:10}
+  .panel{position:absolute;left:0;width:100%;height:calc(100% / 3);background:#f3ead8;backface-visibility:visible;
+    background-image:radial-gradient(110% 90% at 50% 40%,rgba(255,253,246,.8),rgba(232,214,182,.6)),radial-gradient(40% 30% at 80% 20%,rgba(170,120,60,.12),rgba(0,0,0,0))}
+  .panel.p1{top:0;transform-origin:50% 100%;transform:rotateX(-178deg);transition:transform 1.1s cubic-bezier(.45,.05,.25,1)}
+  .panel.p2{top:calc(100% / 3)}
+  .panel.p3{top:calc(200% / 3);transform-origin:50% 0;transform:rotateX(178deg);transition:transform 1.1s cubic-bezier(.45,.05,.25,1)}
+  .letter.u1 .panel.p1{transform:rotateX(0)} .letter.u2 .panel.p3{transform:rotateX(0)}
+  .letter .shadow{position:absolute;inset:0;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);pointer-events:none}
+  .content{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;overflow:hidden}
+  .letter.open .content{opacity:1}
+  .content::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(0,0,0,0) 33%,rgba(120,90,50,.13) 33.4%,rgba(255,255,255,.25) 33.8%,rgba(0,0,0,0) 34.4%,rgba(0,0,0,0) 66.3%,rgba(120,90,50,.13) 66.7%,rgba(255,255,255,.25) 67.1%,rgba(0,0,0,0) 67.7%)}
   #paint{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
-  .light{position:fixed;inset:-20%;pointer-events:none;mix-blend-mode:soft-light;opacity:.55;
-    background:radial-gradient(40% 30% at 30% 25%,rgba(255,236,214,.9),rgba(255,236,214,0) 70%),radial-gradient(35% 28% at 75% 70%,rgba(246,214,230,.8),rgba(246,214,230,0) 70%);
-    animation:light 20s ease-in-out infinite alternate}
-  @keyframes light{to{transform:translate3d(6%,-4%,0) rotate(4deg)}}
-  .edge{position:fixed;inset:0;pointer-events:none;background:radial-gradient(130% 100% at 50% 45%,rgba(0,0,0,0) 60%,rgba(120,95,80,.16) 100%)}
-
-  .msg{position:fixed;left:0;right:0;bottom:calc(6.5svh + env(safe-area-inset-bottom));text-align:center;pointer-events:none}
-  .msg::before{content:"";position:absolute;left:50%;top:52%;width:min(120vw,600px);height:200%;transform:translate(-50%,-50%);
-    background:radial-gradient(closest-side,rgba(248,242,233,.92),rgba(248,242,233,0));opacity:0;transition:opacity 2s ease}
+  .msg{position:absolute;left:0;right:0;bottom:6%;text-align:center;pointer-events:none}
+  .msg::before{content:"";position:absolute;left:50%;top:50%;width:120%;height:190%;transform:translate(-50%,-50%);
+    background:radial-gradient(closest-side,rgba(245,236,218,.92),rgba(245,236,218,0));opacity:0;transition:opacity 2s ease}
   .msg.on::before{opacity:1}
   .w{display:block;position:relative;-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%);
     -webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;
     transition:-webkit-mask-position 2.6s cubic-bezier(.45,.1,.3,1),mask-position 2.6s cubic-bezier(.45,.1,.3,1)}
   .msg.on .w{-webkit-mask-position:0 0;mask-position:0 0}
-  .d{font-family:'Pinyon Script',cursive;font-size:clamp(3.2rem,14vw,4.8rem);line-height:1.05;color:#a8345f;opacity:.92}
-  .q{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(1.9rem,8.6vw,2.8rem);color:#3d2f3a;margin-top:.15rem;transition-delay:1.6s!important}
+  .d{font-family:'Pinyon Script',cursive;font-size:calc(var(--W) * .15);line-height:1.05;color:#8a1f45}
+  .q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:calc(var(--W) * .078);color:#33241c;margin-top:.1em;transition-delay:1.6s!important}
 </style>
 </head>
 <body>
-<div class="paper"></div>
-<canvas class="grain" id="grain"></canvas>
-<div class="art"><canvas id="paint"></canvas></div>
-<div class="light"></div>
-<div class="edge"></div>
-<div class="msg" id="msg"><span class="w d">Demoiselle</span><span class="w q">fine e3zmik al prom?</span></div>
+
+<div id="film">
+<!-- ================= ACT I ================= -->
+<div id="town">
+  <svg id="townSvg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice"></svg>
+  <div class="fog c"></div><div class="fog a"></div><div class="fog b"></div>
+  <canvas id="rain"></canvas>
+</div>
+<div class="grade"></div><div class="vig"></div>
+<div class="flash" id="flash"></div>
+
+<!-- ================= ACT II ================= -->
+<div id="desk">
+  <div class="candle" style="left:-10%;top:-8%;width:60vmax;height:60vmax"></div>
+  <div class="candle" style="right:-20%;bottom:-20%;width:50vmax;height:50vmax;animation-delay:-1.3s"></div>
+  <div class="stage" id="stage">
+    <div class="env" id="env">
+      <div class="back"></div>
+      <div class="letter" id="letter">
+        <div class="panel p2"></div><div class="panel p1"></div><div class="panel p3"></div>
+        <div class="content"><canvas id="paint"></canvas>
+          <div class="msg" id="msg"><span class="w d">Demoiselle</span><span class="w q">fine e3zmik al prom?</span></div></div>
+        <div class="shadow"></div>
+      </div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <div class="seal" id="seal"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+<canvas id="scratch"></canvas><div class="flicker" id="flick"></div><div class="oval"></div>
+<div class="bars t"></div><div class="bars b"></div>
+<canvas id="grain"></canvas>
 
 <script>
+/* ===================================================================
+   ACT I — an industrial town at dusk, 1920s. All original characters.
+   =================================================================== */
+const $=id=>document.getElementById(id);
+const rr=(a,b)=>a+Math.random()*(b-a);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+
+/* film grain texture (once) */
+(function(){const c=$('grain'),s=256;c.width=c.height=s;const g=c.getContext('2d'),im=g.createImageData(s,s);
+  for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);
+  c.style.background=`url(${c.toDataURL()})`;c.width=c.height=1})();
+
+/* ---------- projector: scratches, dust, flicker at 18 fps ---------- */
+(function(){const c=$('scratch'),g=c.getContext('2d'),D=Math.min(devicePixelRatio||1,1.5),fl=$('flick');
+  function rs(){c.width=innerWidth*D;c.height=innerHeight*D}rs();addEventListener('resize',rs);
+  let lines=[];
+  setInterval(()=>{if(document.body.classList.contains('color')){g.clearRect(0,0,c.width,c.height);return}
+    g.clearRect(0,0,c.width,c.height);
+    if(Math.random()<.22)lines.push({x:Math.random()*c.width,l:Math.floor(rr(3,14)),a:rr(.15,.4),w:rr(.6,1.6)*D});
+    lines=lines.filter(L=>L.l-->0);
+    for(const L of lines){L.x+=rr(-2,2)*D;g.globalAlpha=L.a;g.strokeStyle='#fff6e0';g.lineWidth=L.w;g.beginPath();g.moveTo(L.x,0);g.lineTo(L.x+rr(-6,6),c.height);g.stroke()}
+    for(let i=0;i<rr(2,7);i++){g.globalAlpha=rr(.25,.7);g.fillStyle=Math.random()<.7?'#fff4dc':'#000';g.beginPath();
+      const x=Math.random()*c.width,y=Math.random()*c.height,r=rr(.6,2.6)*D;if(Math.random()<.25){g.ellipse(x,y,r*4,r*.6,rr(0,3),0,7)}else g.arc(x,y,r,0,7);g.fill()}
+    if(Math.random()<.04){g.globalAlpha=.2;g.strokeStyle='#fff';g.lineWidth=1*D;g.beginPath();const x=Math.random()*c.width,y=Math.random()*c.height;g.moveTo(x,y);
+      for(let k=0;k<5;k++)g.lineTo(x+rr(-20,20)*D,y+rr(-20,20)*D);g.stroke()}
+    g.globalAlpha=1;fl.style.opacity=(Math.random()*.16).toFixed(3)},55)})();
+
+/* ---------- build the street ---------- */
+const VP=[200,462];
+function wallWindows(side){ // windows along a receding terrace
+  let s='';const cols=[0,.17,.31,.43,.53,.62,.7,.77,.83];
+  for(let i=0;i<cols.length-1;i++){
+    const u0=cols[i]+.035,u1=cols[i+1]-.02;
+    for(const [v0,v1] of [[.16,.34],[.5,.68]]){
+      const P=(u,v)=>{const xTop=side<0?lerp(0,176,u):lerp(400,224,u),yTop=lerp(150,445,u),yBot=lerp(770,478,u);return [xTop,lerp(yTop,yBot,v)]};
+      const a=P(u0,v0),b=P(u1,v0),c=P(u1,v1),d=P(u0,v1),lit=Math.random()<.55;
+      s+=`<polygon points="${a} ${b} ${c} ${d}" fill="${lit?'url(#winLit)':'#1a1512'}" ${lit?`class="win" style="animation-delay:${rr(-7,0).toFixed(1)}s"`:''} opacity="${lit?rr(.65,1).toFixed(2):1}"/>`;
+      if(lit){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],n=[(c[0]+d[0])/2,(c[1]+d[1])/2];s+=`<line x1="${m[0]}" y1="${m[1]}" x2="${n[0]}" y2="${n[1]}" stroke="#2a1d14" stroke-width="${(1.4*(1-u0)+.3).toFixed(2)}"/>`}
+    }
+    // doors on ground floor
+    if(i%2===0){const P=(u,v)=>{const xTop=side<0?lerp(0,176,u):lerp(400,224,u),yTop=lerp(150,445,u),yBot=lerp(770,478,u);return [xTop,lerp(yTop,yBot,v)]};
+      const a=P(u0+.01,.76),b=P(u0+.05,.76),c=P(u0+.05,1),d=P(u0+.01,1);s+=`<polygon points="${a} ${b} ${c} ${d}" fill="#0f0b09"/>`}
+  }
+  return s}
+function chimneys(side){let s='';for(const u of [.05,.22,.38,.52,.64,.74]){const x=side<0?lerp(0,176,u):lerp(400,224,u),y=lerp(150,445,u),w=lerp(16,3,u),h=lerp(34,6,u);
+  s+=`<rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" fill="#120e0c"/><rect x="${x-w/2-w*.12}" y="${y-h-w*.18}" width="${w*1.24}" height="${w*.22}" fill="#120e0c"/>`}return s}
+function cobbles(){let s='';for(let z=1;z<14;z*=1.1){const y=VP[1]+300/z,hw=230/z,rx=hw/9,ry=rx*.32;if(y<VP[1]+6)break;
+  for(let i=-9;i<=9;i++){const x=200+i*rx*2+((Math.round(z*10))%2?rx:0)+rr(-rx*.2,rx*.2);if(Math.abs(x-200)>hw+rx)continue;
+    s+=`<ellipse cx="${x.toFixed(1)}" cy="${(y+rr(-.5,.5)).toFixed(1)}" rx="${(rx*.88).toFixed(2)}" ry="${(ry*.85).toFixed(2)}" fill="#2a211c" opacity="${rr(.55,.95).toFixed(2)}"/>`}}
+  return s}
+function lamp(x,yBase,h,sc,id){const top=yBase-h;
+  return `<g class="flick" style="animation-delay:${rr(-3,0).toFixed(1)}s">
+    <circle cx="${x}" cy="${top-8*sc}" r="${70*sc}" fill="url(#halo)"/>
+    <circle cx="${x}" cy="${top-8*sc}" r="${22*sc}" fill="url(#halo2)"/></g>
+    <rect x="${x-2*sc}" y="${top}" width="${4*sc}" height="${h}" fill="#0e0b0a"/>
+    <rect x="${x-5*sc}" y="${yBase-14*sc}" width="${10*sc}" height="${14*sc}" fill="#0e0b0a"/>
+    <path d="M${x-9*sc},${top-2*sc} L${x+9*sc},${top-2*sc} L${x+6*sc},${top-18*sc} L${x-6*sc},${top-18*sc}Z" fill="#ffd9a0" opacity=".95"/>
+    <path d="M${x-11*sc},${top-18*sc} L${x+11*sc},${top-18*sc} L${x},${top-27*sc}Z M${x-10*sc},${top} L${x+10*sc},${top} L${x+10*sc},${top-2.5*sc} L${x-10*sc},${top-2.5*sc}Z" fill="#0e0b0a"/>
+    <path d="M${x},${top+6*sc} q${-10*sc},${4*sc} ${-14*sc},${14*sc}" stroke="#0e0b0a" stroke-width="${1.6*sc}" fill="none"/>`}
+
+/* ---------- characters (original, period silhouettes) ---------- */
+const INK='#0d0907';
+const MAN=`
+  <g id="mArmB"><path d="M-15,-181 L-3,-182 L-1,-104 L-13,-103Z" fill="#0a0706"/><circle cx="-7" cy="-99" r="5" fill="#0a0706"/></g>
+  <g id="mLegB"><path d="M-14,-110 L-1,-110 L-3,-5 L-12,-5Z" fill="#0a0706"/><path d="M-14,-7 L3,-7 Q9,-3 7,0 L-14,0Z" fill="#050403"/></g>
+  <g id="mLegF"><path d="M-6,-110 L7,-110 L6,-5 L-3,-5Z" fill="${INK}"/><path d="M-5,-7 L12,-7 Q18,-3 16,0 L-5,0Z" fill="#050403"/></g>
+  <g id="mBody">
+    <path d="M-25,-184 Q-30,-150 -28,-112 L-32,-62 L31,-62 L27,-112 Q30,-150 25,-184 Q13,-193 0,-193 Q-13,-193 -25,-184Z" fill="url(#coat)"/>
+    <path d="M2,-190 L10,-150 L4,-112" stroke="#2d1f17" stroke-width="1.2" fill="none"/>
+    <path d="M-1,-62 L-1,-112" stroke="#22170f" stroke-width="1"/>
+    <path d="M-3,-193 L3,-186 L9,-193" stroke="#bfae95" stroke-width="1.1" fill="none" opacity=".6"/>
+    <circle cx="3" cy="-205" r="12" fill="${INK}"/><path d="M13,-206 L18,-202 L13,-200Z" fill="${INK}"/>
+    <path d="M-12,-208 Q-13,-225 3,-226 Q16,-226 19,-215 L30,-211 Q26,-205 14,-207 L-12,-203Z" fill="#100b09"/>
+    <path d="M-12,-209 Q3,-212 19,-213" stroke="#3a2a1e" stroke-width="1" fill="none"/>
+    <g id="mArmF"><path d="M1,-182 L15,-181 L13,-103 L1,-104Z" fill="url(#coat)"/><circle cx="7" cy="-98" r="5" fill="#1a120e"/>
+      <g id="mEnv" transform="translate(9 -92) rotate(-20)"><rect x="-1" y="-6" width="24" height="16" rx="1" fill="#f6ecd6"/><path d="M-1,-6 L11,3 L23,-6" stroke="#cbb994" stroke-width=".8" fill="none"/><circle cx="11" cy="3" r="2.6" fill="#8e1b2e"/></g></g>
+  </g>`;
+const WOMAN=`
+  <g id="wArmB"><path d="M-12,-171 L-3,-171 L-3,-104 L-10,-104Z" fill="#120b0b"/><circle cx="-6" cy="-100" r="4" fill="#120b0b"/></g>
+  <path d="M-11,-66 L-4,-66 L-5,-6 L-9,-6Z" fill="#120b0b"/><path d="M2,-66 L9,-66 L8,-6 L4,-6Z" fill="${INK}"/>
+  <path d="M-11,-7 L-1,-7 L1,-1 L-2,0 L-10,0 L-12,-2Z M3,-7 L13,-7 L15,-1 L12,0 L4,0 L2,-2Z" fill="#050303"/>
+  <path d="M-19,-178 Q-22,-140 -20,-112 L-25,-66 L25,-66 L20,-112 Q22,-140 19,-178 Q9,-184 0,-184 Q-9,-184 -19,-178Z" fill="url(#dress)"/>
+  <path d="M-20,-113 Q0,-108 20,-113" stroke="#6b3a3f" stroke-width="3" fill="none" opacity=".8"/>
+  <path d="M-25,-66 ${Array.from({length:17},(_,i)=>`L${-25+i*3.1},${i%2?-58:-66}`).join(' ')} L25,-66Z" fill="#160d0e"/>
+  <path d="M-6,-178 Q-2,-138 2,-140 Q7,-142 8,-178" fill="none" stroke="#f3e6cc" stroke-width="1.4" stroke-dasharray=".1 2.6" stroke-linecap="round" opacity=".9"/>
+  <path d="M-10,-188 Q-14,-176 -9,-170 Q-4,-168 -1,-176 L-2,-196Z" fill="#0b0707"/>
+  <circle cx="3" cy="-191" r="11" fill="${INK}"/><path d="M13,-192 L16,-189 L13,-187Z" fill="${INK}"/>
+  <path d="M-12,-194 Q-13,-212 2,-213 Q15,-212 15,-196 Q17,-192 14,-191 L-11,-191 Q-15,-192 -12,-194Z" fill="#140c0d"/>
+  <path d="M-12,-197 Q2,-199 15,-197" stroke="#7a3d48" stroke-width="2.2" fill="none"/><circle cx="-7" cy="-199" r="3" fill="#a0505c"/>
+  <g id="wArmF"><path d="M1,-171 L11,-171 L10,-103 L2,-103Z" fill="url(#dress)"/><circle cx="6" cy="-99" r="4" fill="#1a1112"/>
+    <g id="wEnv" opacity="0" transform="translate(6 -92) rotate(-24)"><rect x="-1" y="-6" width="24" height="16" rx="1" fill="#f6ecd6"/><path d="M-1,-6 L11,3 L23,-6" stroke="#cbb994" stroke-width=".8" fill="none"/><circle cx="11" cy="3" r="2.6" fill="#8e1b2e"/></g></g>`;
+
+$('townSvg').innerHTML=`
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121b1f"/><stop offset=".35" stop-color="#2b3134"/><stop offset=".55" stop-color="#7a5a3e"/><stop offset=".6" stop-color="#b07a46"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".58" r=".55"><stop offset="0" stop-color="#f0a85c" stop-opacity=".75"/><stop offset="1" stop-color="#f0a85c" stop-opacity="0"/></radialGradient>
+  <radialGradient id="halo"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".55"/><stop offset=".4" stop-color="#ffb866" stop-opacity=".18"/><stop offset="1" stop-color="#ffb866" stop-opacity="0"/></radialGradient>
+  <radialGradient id="halo2"><stop offset="0" stop-color="#fff2d6" stop-opacity=".95"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="winLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf86"/><stop offset="1" stop-color="#e08a3c"/></linearGradient>
+  <linearGradient id="wallL" x1="0" x2="1"><stop offset="0" stop-color="#2a1a14"/><stop offset="1" stop-color="#4a3022"/></linearGradient>
+  <linearGradient id="wallR" x1="1" x2="0"><stop offset="0" stop-color="#3a2219"/><stop offset="1" stop-color="#5a3726"/></linearGradient>
+  <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a33"/><stop offset=".25" stop-color="#3a2b22"/><stop offset="1" stop-color="#1b1512"/></linearGradient>
+  <linearGradient id="coat" x1="0" x2="1"><stop offset="0" stop-color="#0c0807"/><stop offset=".72" stop-color="#16100c"/><stop offset="1" stop-color="#5a3a22"/></linearGradient>
+  <linearGradient id="dress" x1="1" x2="0"><stop offset="0" stop-color="#140b0c"/><stop offset=".7" stop-color="#241315"/><stop offset="1" stop-color="#7a4636"/></linearGradient>
+  <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffc77e" stop-opacity=".55"/><stop offset="1" stop-color="#ffc77e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="streak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8a" stop-opacity="0"/><stop offset=".3" stop-color="#ffcf8a" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></linearGradient>
+  <pattern id="brick" width="10" height="5" patternUnits="userSpaceOnUse"><path d="M0,5 H10 M5,0 V2.5 M0,2.5 H10 M0,2.5 V5" stroke="#000" stroke-opacity=".18" stroke-width=".5"/></pattern>
+  <filter id="rim" x="-20%" y="-10%" width="140%" height="120%"><feOffset in="SourceAlpha" dx="-1.6" dy=".6" result="sh"/>
+    <feComposite in="SourceAlpha" in2="sh" operator="out" result="edge"/><feFlood flood-color="#ffd59a" flood-opacity=".7"/><feComposite in2="edge" operator="in" result="rimc"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="rimc"/></feMerge></filter>
+  <filter id="rimW" x="-20%" y="-10%" width="140%" height="120%"><feOffset in="SourceAlpha" dx="1.6" dy=".6" result="sh"/>
+    <feComposite in="SourceAlpha" in2="sh" operator="out" result="edge"/><feFlood flood-color="#ffd59a" flood-opacity=".75"/><feComposite in2="edge" operator="in" result="rimc"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="rimc"/></feMerge></filter>
+  <radialGradient id="smk"><stop offset="0" stop-color="#8a7c70" stop-opacity=".7"/><stop offset="1" stop-color="#8a7c70" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="400" height="800" fill="url(#sky)"/>
+<rect width="400" height="800" fill="url(#glow)"/>
+<!-- distant mills -->
+<g fill="#2a2320">
+  <rect x="120" y="360" width="10" height="110"/><rect x="152" y="330" width="12" height="140"/><rect x="238" y="345" width="11" height="125"/><rect x="268" y="372" width="9" height="98"/>
+  <path d="M100,470 L100,420 L125,405 L150,420 L175,405 L200,420 L225,405 L250,420 L275,405 L300,420 L300,470Z"/>
+</g>
+${[[125,360],[158,330],[243,345],[272,372]].map(([x,y],i)=>[0,1,2].map(k=>`<circle class="smoke" cx="${x}" cy="${y-4}" r="9" fill="url(#smk)" style="animation-delay:${-(i*1.7+k*3).toFixed(1)}s"/>`).join('')).join('')}
+<!-- terraces -->
+<polygon points="0,150 176,445 176,478 0,770" fill="url(#wallL)"/><polygon points="0,150 176,445 176,478 0,770" fill="url(#brick)"/>
+<polygon points="400,150 224,445 224,478 400,770" fill="url(#wallR)"/><polygon points="400,150 224,445 224,478 400,770" fill="url(#brick)"/>
+${wallWindows(-1)}${wallWindows(1)}${chimneys(-1)}${chimneys(1)}
+<polygon points="0,150 176,445 176,438 0,138" fill="#0f0b0a"/><polygon points="400,150 224,445 224,438 400,138" fill="#0f0b0a"/>
+<!-- street -->
+<polygon points="0,770 176,478 224,478 400,770 400,800 0,800" fill="url(#road)"/>
+<polygon points="0,770 176,478 182,478 26,800 0,800" fill="#1d1612"/><polygon points="400,770 224,478 218,478 374,800 400,800" fill="#241a15"/>
+${cobbles()}
+<ellipse cx="350" cy="728" rx="110" ry="26" fill="url(#pool)"/>
+<rect x="340" y="560" width="20" height="200" fill="url(#streak)"/>
+${lamp(212,476,34,.22)}${lamp(188,476,34,.22)}${lamp(232,496,62,.36)}${lamp(166,498,62,.36)}${lamp(258,548,120,.62)}
+<!-- the woman waits under the lamp -->
+<circle cx="345" cy="470" r="150" fill="url(#halo)" opacity=".8"/>${lamp(362,742,330,1)}
+<polygon points="355,420 369,420 452,740 280,740" fill="#ffcf8a" opacity=".07"/>
+<g id="woman" transform="translate(312 724) scale(-1 1)" filter="url(#rimW)">${WOMAN}</g>
+<g id="man" transform="translate(-80 728)" filter="url(#rim)">${MAN}</g>
+`;
+
+/* rain */
+const rc=$('rain'),rg=rc.getContext('2d');const RD=Math.min(devicePixelRatio||1,1.5);
+function rrs(){rc.width=innerWidth*RD;rc.height=innerHeight*RD}rrs();addEventListener('resize',rrs);
+const drops=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),v:rr(.012,.02),l:rr(8,18)}));
+let raining=true;
+function rainFrame(){rg.clearRect(0,0,rc.width,rc.height);rg.strokeStyle='rgba(220,200,175,.28)';rg.lineWidth=1*RD;rg.beginPath();
+  for(const d of drops){d.y+=d.v;d.x+=d.v*.18;if(d.y>1){d.y=-.05;d.x=Math.random()}const X=d.x*rc.width,Y=d.y*rc.height;rg.moveTo(X,Y);rg.lineTo(X+d.l*.18*RD,Y+d.l*RD)}
+  rg.stroke()}
+
+/* ---------- direction: the scene plays like a short film ---------- */
+const el={man:$('man'),mLegF:$('mLegF'),mLegB:$('mLegB'),mArmF:$('mArmF'),mArmB:$('mArmB'),mBody:$('mBody'),mEnv:$('mEnv'),
+  wArmF:$('wArmF'),wArmB:$('wArmB'),wEnv:$('wEnv'),woman:$('woman')};
+const rot=(e,a,x,y)=>e.setAttribute('transform',`rotate(${a.toFixed(2)} ${x} ${y})`);
+let t0=null,act=1,zoomed=false,lastF=-1;
+const film=$('film'),svgEl=$('townSvg');
+const SHOTS=[[0,'0 0 400 800'],[5.0,'118 310 236 500'],[9.6,'226 372 150 330']];
+function iris(r,cx=50,cy=55){film.style.clipPath=film.style.webkitClipPath=`circle(${r}% at ${cx}% ${cy}%)`}
+iris(0);
+function townFrame(now){if(t0===null)t0=now;const real=(now-t0)/1000;
+  // silent film: characters move at ~14 fps, the gate weaves a little
+  const fr=Math.floor(real*14);if(fr===lastF){rainFrame();requestAnimationFrame(townFrame);return}lastF=fr;
+  film.style.transform=`translate(${(Math.random()-.5)*2.2}px,${(Math.random()-.5)*2.6}px)`;
+  if(real<1.6)iris(ease(clamp((real-.3)/1.3))*85);
+  const t=real-1.5;
+  let shot=SHOTS[0][1];for(const [ts,vb] of SHOTS)if(t>=ts)shot=vb;if(svgEl.getAttribute('viewBox')!==shot)svgEl.setAttribute('viewBox',shot);
+  // walk in: x from -80 to 168 between 1.0s and 5.2s
+  let x,dir=1,walk=0,phase=0;
+  const wIn=seg(t,1,5.2),wOut=seg(t,8.6,12);
+  if(t<8.6){x=lerp(-80,168,1-Math.pow(1-wIn,1.6));walk=(wIn>0&&wIn<1)?1:0;phase=x*.11}
+  else{dir=-1;x=lerp(168,-120,wOut);walk=wOut<1?1:0;phase=-x*.11}
+  const step=Math.sin(phase)*walk,bob=Math.abs(Math.cos(phase))*walk*2.2;
+  // arms: hand over the letter, tip the cap
+  let armF=-step*16,armB=step*14,bow=0;
+  const give=ease(seg(t,5.3,6.3)),release=ease(seg(t,7.0,7.5)),cap=seg(t,7.4,8.4);
+  armF=lerp(armF,-62,give*(1-release));
+  if(cap>0)armF=lerp(armF,-158,Math.sin(Math.PI*cap));            // touches his cap
+  bow=Math.sin(Math.PI*seg(t,7.3,8.3))*9;
+  el.man.setAttribute('transform',`translate(${x.toFixed(1)} ${(728-bob).toFixed(1)}) scale(${dir} 1)`);
+  el.man.style.opacity=t>9?String(1-seg(t,9.5,11.5)):'1';
+  rot(el.mLegF,step*22,0,-110);rot(el.mLegB,-step*22,-7,-110);rot(el.mArmB,armB,-9,-180);rot(el.mArmF,armF,8,-180);
+  rot(el.mBody,bow,0,-110);
+  el.mEnv.style.opacity=t<6.9?1:0;
+  // her: reaches, takes it, brings it close
+  const reach=ease(seg(t,6.0,6.9)),hold=ease(seg(t,7.2,8.4)),lift=ease(seg(t,9.9,10.9));
+  let wa=lerp(0,-60,reach);wa=lerp(wa,-28,hold);wa=lerp(wa,-58,lift);
+  rot(el.wArmF,wa,6,-171);rot(el.wArmB,Math.sin(t*.8)*2,-7,-171);
+  el.wEnv.style.opacity=t>=6.9?1:0;
+  // iris closes on the envelope
+  if(t>11.2){const b=el.wEnv.getBoundingClientRect(),cx=(b.left+b.width/2)/innerWidth*100,cy=(b.top+b.height/2)/innerHeight*100,k=ease(seg(t,11.2,12.6));
+    iris(lerp(85,4,k),cx,cy);if(k>=1&&!zoomed){zoomed=true;setTimeout(()=>{iris(0,cx,cy);setTimeout(startLetter,500)},500)}}
+  rainFrame();
+  if(act===1)requestAnimationFrame(townFrame)}
+requestAnimationFrame(townFrame);
+
+/* ===================================================================
+   ACT II — the letter
+   =================================================================== */
+// wax seal with an embossed lily
+$('seal').innerHTML=['',''].map(()=>`<span><svg viewBox="-30 -30 60 60" width="58" height="58"><defs><radialGradient id="wx" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#c0394c"/><stop offset=".6" stop-color="#8e1b2e"/><stop offset="1" stop-color="#5a0f1c"/></radialGradient></defs>
+  <path d="M0,-27 C9,-28 15,-22 22,-17 C29,-10 27,-3 28,4 C29,13 22,19 16,24 C9,29 2,27 -5,28 C-13,28 -19,22 -24,16 C-29,9 -27,2 -28,-5 C-28,-13 -22,-19 -16,-23 C-11,-27 -6,-26 0,-27Z" fill="url(#wx)"/>
+  <circle r="17" fill="none" stroke="#5e1220" stroke-width="1.3" opacity=".7"/>
+  ${[0,60,120,180,240,300].map(a=>`<path transform="rotate(${a})" d="M0,0 C3,-4 3,-9 0,-13 C-3,-9 -3,-4 0,0Z" fill="#6e1424" opacity=".75"/>`).join('')}
+  <circle r="2" fill="#5e1220"/><path d="M-10,-24 Q0,-28 10,-24" stroke="#e7808f" stroke-width="1.2" fill="none" opacity=".5"/></svg></span>`).join('');
+
+function sizeLetter(){const W=Math.min(innerWidth*.86,420,innerHeight*.86/1.5),H=W*1.5;
+  document.documentElement.style.setProperty('--W',W+'px');document.documentElement.style.setProperty('--H',H+'px')}
+sizeLetter();
+// the folded letter sits inside the envelope (middle third shows)
+const letter=$('letter'),env=$('env');
+function placeLetterInEnvelope(){letter.style.left='2%';letter.style.top=`calc(var(--H) * -0.315)`}
+placeLetterInEnvelope();
+
+function startLetter(){act=2;document.body.classList.add('act2');$('flash').classList.remove('on');
+  let k=0;const op=setInterval(()=>{k+=.05;iris(ease(Math.min(1,k))*90,50,50);if(k>=1){clearInterval(op);film.style.clipPath=film.style.webkitClipPath='none'}},40);
+  (function weave(){if(document.body.classList.contains('color'))return;film.style.transform=`translate(${(Math.random()-.5)*2}px,${(Math.random()-.5)*2.4}px)`;setTimeout(weave,70)})();
+  setTimeout(()=>{env.classList.add('crack')},1500);
+  setTimeout(()=>{env.classList.add('open');letter.classList.add('in')},2100);
+  setTimeout(()=>{letter.classList.add('rise')},3000);
+  setTimeout(()=>{ // lift the letter out, let the envelope fall away
+    const stage=$('stage');stage.appendChild(letter);letter.style.left='0';letter.style.top='0';
+    letter.classList.remove('rise');letter.classList.add('center');env.classList.add('gone')},4200);
+  setTimeout(()=>letter.classList.add('u1'),5100);
+  setTimeout(()=>letter.classList.add('u2'),5800);
+  setTimeout(()=>{letter.classList.add('open');window.startPainting();setTimeout(()=>{document.body.classList.add('color');film.style.transform='none'},900)},6900);
+}
+</script>
+<script>
+/* ===================================================================
+   The watercolor painting on the letter
+   =================================================================== */
+
 /* ===================================================================
    Live watercolor: every wash is ~40 translucent layers of a
    recursively deformed polygon, so edges bleed and pigment pools.
    =================================================================== */
-const $=id=>document.getElementById(id);
 let seed=20261210;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
 const R=(a,b)=>a+rnd()*(b-a);
 function gauss(){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
 
-/* ---------- paper grain (once) ---------- */
-(function(){const c=$('grain'),w=c.width=Math.ceil(innerWidth/2),h=c.height=Math.ceil(innerHeight/2),g=c.getContext('2d'),im=g.createImageData(w,h),d=im.data;
-  for(let i=0;i<d.length;i+=4){const n=200+Math.random()*55;d[i]=n;d[i+1]=n-4;d[i+2]=n-10;d[i+3]=Math.random()<.5?18:0}
-  g.putImageData(im,0,0);g.strokeStyle='rgba(150,130,110,.08)';for(let i=0;i<w*h/900;i++){const x=Math.random()*w,y=Math.random()*h,a=Math.random()*6.3,l=Math.random()*8+2;
-    g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}
-  c.style.width='100%';c.style.height='100%'})();
 
 /* ---------- canvas + design space (1000 x 1500, portrait) ---------- */
 const cv=$('paint'),g=cv.getContext('2d');
 const DPR=Math.min(devicePixelRatio||1,2);let S,OX,OY;
-function fit(){cv.width=innerWidth*DPR;cv.height=innerHeight*DPR;
-  S=Math.min(innerWidth/860,innerHeight/1500)*DPR;            // allow slight side crop on phones
-  OX=(innerWidth*DPR-1000*S)/2;OY=Math.max(0,(innerHeight*DPR-1500*S)*.25)}
-fit();
+function fit(){const w=cv.clientWidth,h=cv.clientHeight;cv.width=w*DPR;cv.height=h*DPR;
+  S=Math.min(w/1000,h/1500)*DPR;OX=(w*DPR-1000*S)/2;OY=0}
 const tx=x=>OX+x*S,ty=y=>OY+y*S;
 
 /* ---------- watercolor core ---------- */
@@ -207,11 +532,8 @@ function frame(now){if(T0===null)T0=now;const t=(now-T0)/1000;let busy=false;
   g.globalAlpha=1;
   if(t>6.9&&!frame.msg){frame.msg=1;$('msg').classList.add('on')}
   if(busy||t<8)requestAnimationFrame(frame)}
-// wait for fonts so the words appear crisp, then start painting
-(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>requestAnimationFrame(frame),350));
+window.startPainting=()=>{fit();requestAnimationFrame(frame)};
 
-// repaint from scratch if the screen changes size (e.g. rotation)
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>location.reload(),400)});
 </script>
 </body>
 </html>
