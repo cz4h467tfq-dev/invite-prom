@@ -49,10 +49,21 @@
   body.color #scratch,body.color .flicker{opacity:.0!important} body.color .oval{opacity:.35}
   body.color #grain{opacity:.03}
 
-  #iris{position:fixed;left:50%;top:50%;width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;pointer-events:none;z-index:15;will-change:transform;
-    background:radial-gradient(circle,rgba(12,8,5,0) 0,rgba(12,8,5,0) 15.5%,#0c0805 16.7%)}
+  #iris{position:fixed;inset:0;pointer-events:none;z-index:15;background:#0c0805}
   #actors{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   #townSvg{will-change:transform}
+
+  /* play button (projector) + music player tucked into the letterbox */
+  #play{position:fixed;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;z-index:30;cursor:pointer;border:0;
+    background:radial-gradient(circle,#3a2a1e,#1a120c);box-shadow:0 0 0 2px #c9a46a,0 0 0 9px rgba(201,164,106,.15),0 0 60px rgba(255,200,130,.25);transition:opacity .8s,transform .8s}
+  #play::after{content:"";position:absolute;left:37px;top:28px;border-left:26px solid #e9cf9f;border-top:18px solid transparent;border-bottom:18px solid transparent}
+  #play::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(201,164,106,.5);animation:reel 6s linear infinite}
+  @keyframes reel{to{transform:rotate(360deg)}}
+  #play.go{opacity:0;transform:scale(1.4);pointer-events:none}
+  #yt{position:fixed;right:10px;bottom:calc((6svh - 34px) / 2);width:60px;height:34px;z-index:21;border-radius:3px;overflow:hidden;opacity:.85;
+    transition:transform 1.6s ease}
+  body.act2 #yt{transform:translateY(calc(6svh + 20px))}
+  #yt iframe{width:100%;height:100%;display:block}
 
   /* ================= ACT II: the letter ================= */
   #desk{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity 1.4s ease;
@@ -149,6 +160,8 @@
 <canvas id="scratch"></canvas><div class="flicker" id="flick"></div><div class="oval"></div>
 <div class="bars t"></div><div class="bars b"></div>
 <canvas id="grain"></canvas>
+<button id="play" aria-label="Play"></button>
+<div id="yt"><div id="ytp"></div></div>
 
 <script>
 /* ===================================================================
@@ -316,8 +329,8 @@ let t0=null,act=1,zoomed=false,lastF=-1;
 const film=$('film'),svgEl=$('townSvg'),actEl=$('actors'),irisEl=$('iris');
 const SHOTS=[[0,'0 0 400 800'],[5.0,'118 310 236 500'],[9.6,'226 372 150 330']];
 function iris(r,cx=50,cy=55){ // r in % of the screen diagonal, like clip-path circle()
-  const big=3*Math.max(innerWidth,innerHeight),hole=big*.112,rad=r/100*Math.hypot(innerWidth,innerHeight)/Math.SQRT2,k=Math.max(.0001,rad/hole);
-  irisEl.style.transform=`translate(${(cx/100-.5)*innerWidth}px,${(cy/100-.5)*innerHeight}px) scale(${k})`}
+  const rad=r/100*Math.hypot(innerWidth,innerHeight)/Math.SQRT2,x=cx/100*innerWidth,y=cy/100*innerHeight;
+  irisEl.style.background=rad<1?'#0c0805':`radial-gradient(circle ${rad.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px,rgba(12,8,5,0) ${(rad*.9).toFixed(1)}px,#0c0805 ${rad.toFixed(1)}px)`}
 iris(0);
 function townFrame(now){if(t0===null)t0=now;const real=(now-t0)/1000;
   // silent film: characters move at ~14 fps, the gate weaves a little
@@ -353,7 +366,16 @@ function townFrame(now){if(t0===null)t0=now;const real=(now-t0)/1000;
     iris(lerp(85,4,k),cx,cy);if(k>=1&&!zoomed){zoomed=true;setTimeout(()=>{iris(0,cx,cy);setTimeout(startLetter,500)},500)}}
   rainFrame();
   if(act===1)requestAnimationFrame(townFrame)}
-requestAnimationFrame(townFrame);
+/* music: Nick Cave & The Bad Seeds - Red Right Hand (official upload) */
+let yt=null,ytReady=false,wantPlay=false;
+(function(){const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)})();
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{videoId:'lBVFdSFV2lQ',
+  playerVars:{playsinline:1,controls:0,rel:0,modestbranding:1,loop:1,playlist:'lBVFdSFV2lQ'},
+  events:{onReady:()=>{ytReady=true;yt.setVolume(85);if(wantPlay)yt.playVideo()}}})};
+// the film waits for one tap (phones only allow sound after a tap)
+$('play').addEventListener('click',()=>{if(wantPlay)return;wantPlay=true;$('play').classList.add('go');
+  if(ytReady){yt.unMute();yt.playVideo()}
+  requestAnimationFrame(townFrame)},{once:true});
 
 /* ===================================================================
    ACT II — the letter
